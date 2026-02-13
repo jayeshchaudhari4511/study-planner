@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{% url 'create_task' %}" class="btn btn-primary mb-3">Create Task</a>
+
+<h4>Completed: {{ completed }}</h4>
+<h4>Pending: {{ pending }}</h4>
+
+<table class="table table-bordered">
+<tr>
+    <th>Title</th>
+    <th>Deadline</th>
+    <th>Status</th>
+</tr>
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.deadline }}</td>
+    <td>
+        {% if task.is_completed %}
+            Completed
+        {% else %}
+            Pending
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Goals</h3>
+<ul>
+{% for goal in goals %}
+    <li>{{ goal.title }} - {{ goal.target_hours }} hrs</li>
+{% endfor %}
+</ul>
+{% endblock %}
